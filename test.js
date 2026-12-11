@@ -13,7 +13,13 @@ var winParseTests = [
   [{ root: '\\\\server\\share\\', dir: '\\\\server\\share\\', base: 'file_path', ext: '', name: 'file_path' }, '\\\\server\\share\\file_path'],
   [{ root: '\\\\server two\\shared folder\\', dir: '\\\\server two\\shared folder\\', base: 'file path.zip', ext: '.zip', name: 'file path' }, '\\\\server two\\shared folder\\file path.zip'],
   [{ root: '\\\\teela\\admin$\\', dir: '\\\\teela\\admin$\\', base: 'system32', ext: '', name: 'system32' }, '\\\\teela\\admin$\\system32'],
-  [{ root: '\\\\?\\UNC\\', dir: '\\\\?\\UNC\\server', base: 'share', ext: '', name: 'share' }, '\\\\?\\UNC\\server\\share']
+  [{ root: '\\\\?\\UNC\\', dir: '\\\\?\\UNC\\server', base: 'share', ext: '', name: 'share' }, '\\\\?\\UNC\\server\\share'],
+
+  // trailing separators
+  [{ root: 'C:\\', dir: 'C:\\', base: '', ext: '', name: '' }, 'C:\\'],
+  [{ root: 'C:/', dir: 'C:/', base: '', ext: '', name: '' }, 'C:/'],
+  [{ root: '\\\\server\\share\\', dir: '\\\\server\\share\\', base: '', ext: '', name: '' }, '\\\\server\\share\\'],
+  [{ root: 'C:\\', dir: 'C:\\foo', base: 'bar', ext: '', name: 'bar' }, 'C:\\foo\\bar\\']
 ];
 
 var winSpecialCaseFormatTests = [
@@ -31,7 +37,14 @@ var unixParseTests = [
   [{ root: '', dir: '', base: 'file', ext: '', name: 'file' }, 'file'],
   [{ root: '', dir: '', base: '.\\file', ext: '', name: '.\\file' }, '.\\file'],
   [{ root: '', dir: '.', base: 'file', ext: '', name: 'file' }, './file'],
-  [{ root: '', dir: '', base: 'C:\\foo', ext: '', name: 'C:\\foo' }, 'C:\\foo']
+  [{ root: '', dir: '', base: 'C:\\foo', ext: '', name: 'C:\\foo' }, 'C:\\foo'],
+
+  // trailing separators
+  [{ root: '', dir: '', base: '', ext: '', name: '' }, ''],
+  [{ root: '/', dir: '/', base: '', ext: '', name: '' }, '/'],
+  [{ root: '/', dir: '/', base: '', ext: '', name: '' }, '///'],
+  [{ root: '', dir: 'foo', base: 'bar', ext: '', name: 'bar' }, 'foo/bar/'],
+  [{ root: '/', dir: '/a', base: 'b.txt', ext: '.txt', name: 'b' }, '/a/b.txt//']
 ];
 
 var unixSpecialCaseFormatTests = [

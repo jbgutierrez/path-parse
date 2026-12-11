@@ -18,6 +18,15 @@ win32.parse = function(pathString) {
         "Parameter 'pathString' must be a string, not " + typeof pathString
     );
   }
+  var trailing = /[\\\/]+$/.exec(pathString);
+  if (trailing) {
+    var stripped = pathString.slice(0, trailing.index);
+    if (/^(?:[A-Za-z]:|[\\\/]+|[\\\/]{2}[^\\\/]+[\\\/][^\\\/]+)$/.test(stripped)) {
+      pathString = stripped + trailing[0].charAt(0);
+    } else {
+      pathString = stripped || pathString.charAt(0);
+    }
+  }
   var allParts = win32SplitPath(pathString);
   if (!allParts || allParts.length !== 5) {
     throw new TypeError("Invalid path '" + pathString + "'");
@@ -51,14 +60,20 @@ posix.parse = function(pathString) {
         "Parameter 'pathString' must be a string, not " + typeof pathString
     );
   }
+  if (pathString.length === 0) {
+    return { root: '', dir: '', base: '', ext: '', name: '' };
+  }
+  var trailing = /\/+$/.exec(pathString);
+  if (trailing) pathString = pathString.slice(0, trailing.index) || '/';
   var allParts = posixSplitPath(pathString);
   if (!allParts || allParts.length !== 5) {
     throw new TypeError("Invalid path '" + pathString + "'");
   }
-  
+  var isRoot = allParts[0] === allParts[1];
+
   return {
     root: allParts[1],
-    dir: allParts[0].slice(0, -1),
+    dir: isRoot ? allParts[1] : allParts[0].slice(0, -1),
     base: allParts[2],
     ext: allParts[4],
     name: allParts[3],
